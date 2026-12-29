@@ -14,7 +14,7 @@ metrics.fillerTally   // ["um": 1]
 metrics.crutchTally   // ["you know": 1]
 ```
 
-FillerKit does not transcribe audio. It works on the output of a speech recognizer, and has built-in support for Apple's `SpeechTranscriber`. Everything runs on the device.
+FillerKit does not transcribe audio. It works on the output of a speech recognizer, and has built-in support for Apple's `SpeechTranscriber`. Everything runs on the device. It can only count the fillers that the recognizer writes down, and in natural conversation many are left out: see [Limits](#limits).
 
 It handles the parts that a plain word search gets wrong:
 
@@ -114,7 +114,7 @@ Only English is built in. You can make a `Vocabulary` for any language that puts
 
 ## Limits
 
-- **It can only count what the recognizer writes down.** Recognizers often drop fillers. In a small test on macOS 27, three synthetic voices each said the same six fillers. The transcripts kept six, five and two of them. Test with your own recognizer and speakers before you rely on the numbers.
+- **It can only count what the recognizer writes down.** Recognizers often drop fillers, so expect the count to be too low, sometimes far too low. We tried `SpeechTranscriber` on macOS 27 with eight 90-second clips of real meetings, one speaker each, picked because they are full of fillers. The speakers said "um" or "uh" 290 times, and FillerKit counted 49. The best clip gave 21 of 31, the worst 1 of 46. Test with your own recognizer and speakers before you rely on the numbers. The clips and the hand-made transcripts are from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/) (CC BY 4.0).
 - **The word rules are rules of thumb.** They look at the words next to each other, not at meaning, so some sentences will be counted wrongly. If you find one, please open an issue with the sentence.
 
 ## License
